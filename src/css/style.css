@@ -144,10 +144,10 @@ body {
 
 .content-list {
     min-height: 160px;
-    padding: 8px 0;
+    padding: 12px;
     border: 1px solid var(--line-soft);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
+    border-radius: var(--radius);
+    background: var(--surface-subtle);
 }
 
 .content-list:empty::before {
@@ -155,80 +155,107 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 144px;
+    min-height: 136px;
     padding: 16px;
     color: var(--muted);
     text-align: center;
 }
 
-.content-list > * {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line-soft);
+/* Each saved to-do is a medium rectangular card */
+.todo-card {
+    padding: 16px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--shadow-sm);
 }
 
-.content-list > *:last-child {
-    border-bottom: 0;
+.todo-card + .todo-card {
+    margin-top: 12px;
+}
+
+.todo-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .todo-title {
     flex: 1;
+    margin: 0;
+    font-size: 16px;
     font-weight: 500;
     color: var(--ink);
+}
+
+.todo-priority {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--danger-tint);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.todo-description {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.todo-notes {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.todo-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
 }
 
 .todo-date {
     color: var(--muted);
     font-size: 13px;
-    white-space: nowrap;
 }
 
-.todo-description {
-    flex-basis: 100%;
+.todo-checklist {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.todo-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
     color: var(--muted);
     font-size: 13px;
+}
+
+.todo-checklist input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.todo-checklist .is-done {
+    text-decoration: line-through;
 }
 
 .is-complete .todo-title {
     color: var(--muted);
     text-decoration: line-through;
-}
-
-.todo-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.todo-actions button {
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    border: 0;
-    border-radius: 18px;
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 14px;
-    transition: background-color var(--transition), color var(--transition);
-}
-
-.todo-actions button:hover {
-    background: #f1f3f4;
-    color: var(--ink);
-}
-
-.btn-complete:hover {
-    background: var(--success-tint);
-    color: var(--success);
-}
-
-.btn-delete:hover {
-    background: var(--danger-tint);
-    color: var(--danger);
 }
 
 /* ==========================================================================
