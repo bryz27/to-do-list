@@ -17,9 +17,10 @@
         </header>
 
         <section class="controls-section" aria-label="List controls">
-            <!-- Buttons (.btnNew, .btnMark) are created in index.js
-                 and appended here into #controls on load. -->
-            <div id="controls" class="controls"></div>
+            <div id="controls" class="controls">
+                <button class="btnNew">New</button>
+                <button class="btnMark">Mark</button>
+            </div>
         </section>
 
         <section class="list-section" aria-label="To-do list">
@@ -27,6 +28,35 @@
             <div id="content-list" class="content-list"></div>
         </section>
     </main>
+
+    <dialog id="newProjectDialog">
+        <form method="dialog">
+            <h2>New Project</h2>
+            <label for="title">
+                Title
+                <input type="text" name="title" placeholder="Your title name" autofocus required>
+            </label>
+            <label for="description">
+                Description
+                <input type="text" name="description" placeholder="Put your details here">
+            </label>
+            <label for="dueDate">
+                Due Date
+                <input type="date" name="dueDate" id="dueDate">
+            </label>
+            <label for="priority">
+                Priority
+                <input type="checkbox" name="priority" id="priority">
+            </label>
+            <label for="notes">
+                Notes
+                <input type="text" name="notes" id="notes">
+            </label>
+            <label for="checklist">
+                Checklist
+            </label>
+        </form>
+    </dialog>
 
     <noscript>
         <p>This to-do list requires JavaScript to work. Please enable it.</p>
