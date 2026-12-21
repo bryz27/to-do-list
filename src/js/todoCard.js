@@ -1,5 +1,5 @@
 import { contentList } from "./elements.js";
-import { loadTodos } from "./storage.js";
+import { getTodos } from "./todoService.js";
 import { formatDate } from "./date.js";
 
 function createTodoCard(todo) {
@@ -52,7 +52,7 @@ function createTodoCard(todo) {
 
 export function renderTodos() {
     contentList.replaceChildren();
-    loadTodos().forEach((todo) => {
+    getTodos().forEach((todo) => {
         contentList.appendChild(createTodoCard(todo));
     });
 }

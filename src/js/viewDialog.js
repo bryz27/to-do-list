@@ -8,10 +8,20 @@ import {
     viewPriority,
     viewChecklist,
 } from "./elements.js";
-import { state } from "./state.js";
-import { loadTodos, saveTodos } from "./storage.js";
+import { getTodo, setChecklistItemDone, setPriority } from "./todoService.js";
 import { formatDate } from "./date.js";
 import { renderTodos } from "./todoCard.js";
+
+// This module owns which to-do is currently open in the detail view
+let viewingId = null;
+
+export function getViewingId() {
+    return viewingId;
+}
+
+export function clearViewingId() {
+    viewingId = null;
+}
 
 function selectCard(card) {
     contentList.querySelectorAll(".todo-card").forEach((item) => {
@@ -20,10 +30,10 @@ function selectCard(card) {
 }
 
 export function openViewDialog(id) {
-    const todo = loadTodos().find((item) => item.id === id);
+    const todo = getTodo(id);
     if (!todo) return;
 
-    state.viewingId = id;
+    viewingId = id;
     viewTitleText.textContent = todo.title;
     viewDescriptionText.textContent = todo.description || "—";
     viewDueDateText.textContent = todo.dueDate
@@ -73,26 +83,19 @@ contentList.addEventListener("click", (event) => {
 viewChecklist.addEventListener("change", (event) => {
     const checkbox = event.target;
     if (checkbox.type !== "checkbox" || checkbox.dataset.index === undefined) return;
-
-    const todos = loadTodos();
-    const todo = todos.find((item) => item.id === state.viewingId);
-    if (!todo) return;
+    if (!getTodo(viewingId)) return;
 
     const index = Number(checkbox.dataset.index);
-    todo.checklist[index].done = checkbox.checked;
-    saveTodos(todos);
+    setChecklistItemDone(viewingId, index, checkbox.checked);
     checkbox.nextElementSibling.classList.toggle("is-done", checkbox.checked);
 });
 
 viewPriority.addEventListener("change", () => {
-    const todos = loadTodos();
-    const todo = todos.find((item) => item.id === state.viewingId);
-    if (!todo) return;
+    if (!getTodo(viewingId)) return;
 
-    todo.priority = viewPriority.checked;
-    saveTodos(todos);
+    setPriority(viewingId, viewPriority.checked);
 
     renderTodos();
-    const card = contentList.querySelector(`[data-id="${state.viewingId}"]`);
+    const card = contentList.querySelector(`[data-id="${viewingId}"]`);
     if (card) selectCard(card);
 });

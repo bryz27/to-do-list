@@ -1,14 +1,14 @@
 import { deleteFromView, viewDialog } from "./elements.js";
-import { state } from "./state.js";
-import { loadTodos, saveTodos } from "./storage.js";
+import { getViewingId, clearViewingId } from "./viewDialog.js";
+import { removeTodo } from "./todoService.js";
 import { renderTodos } from "./todoCard.js";
 
 deleteFromView.addEventListener("click", () => {
-    if (state.viewingId === null) return;
+    const id = getViewingId();
+    if (id === null) return;
 
-    const remaining = loadTodos().filter((todo) => todo.id !== state.viewingId);
-    saveTodos(remaining);
+    removeTodo(id);
     viewDialog.close();
     renderTodos();
-    state.viewingId = null;
+    clearViewingId();
 });

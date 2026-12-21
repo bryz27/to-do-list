@@ -7,10 +7,13 @@ import {
     viewDialog,
     checklistItems,
 } from "./elements.js";
-import { state } from "./state.js";
-import { loadTodos, saveTodos } from "./storage.js";
+import { getViewingId } from "./viewDialog.js";
+import { getTodo, addTodo, updateTodo } from "./todoService.js";
 import { renderTodos } from "./todoCard.js";
 import { populateChecklist, resetChecklist } from "./checklist.js";
+
+// This module owns which to-do is being edited
+let editingId = null;
 
 function resetDialog() {
     todoForm.reset();
@@ -18,10 +21,10 @@ function resetDialog() {
 }
 
 export function openEditDialog(id) {
-    const todo = loadTodos().find((item) => item.id === id);
+    const todo = getTodo(id);
     if (!todo) return;
 
-    state.editingId = id;
+    editingId = id;
     newProjectHeading.textContent = "Edit Project";
 
     todoForm.elements.title.value = todo.title;
@@ -36,7 +39,7 @@ export function openEditDialog(id) {
 }
 
 openNewDialog.addEventListener("click", () => {
-    state.editingId = null;
+    editingId = null;
     newProjectHeading.textContent = "New Project";
     resetDialog();
     dialog.returnValue = "";
@@ -44,15 +47,16 @@ openNewDialog.addEventListener("click", () => {
 });
 
 editFromView.addEventListener("click", () => {
-    const id = state.viewingId;
+    const id = getViewingId();
     viewDialog.close();
     openEditDialog(id);
 });
 
 dialog.addEventListener("close", () => {
-    const idBeingEdited = state.editingId;
+    const idBeingEdited = editingId;
 
     if (dialog.returnValue === "save") {
+        // Form -> data mapping stays here; persistence goes through the service
         const data = new FormData(todoForm);
         const fields = {
             title: (data.get("title") || "").trim() || "Untitled task",
@@ -66,22 +70,16 @@ dialog.addEventListener("close", () => {
             })),
         };
 
-        const todos = loadTodos();
-
         if (idBeingEdited === null) {
-            todos.push({ id: Date.now(), ...fields, complete: false });
+            addTodo(fields);
         } else {
-            const index = todos.findIndex((item) => item.id === idBeingEdited);
-            if (index !== -1) {
-                todos[index] = { ...todos[index], ...fields };
-            }
+            updateTodo(idBeingEdited, fields);
         }
 
-        saveTodos(todos);
         renderTodos();
         resetDialog();
     }
 
-    state.editingId = null;
+    editingId = null;
     newProjectHeading.textContent = "New Project";
 });
