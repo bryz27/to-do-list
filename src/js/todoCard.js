@@ -30,13 +30,6 @@ function createTodoCard(todo) {
     description.textContent = todo.description;
     card.appendChild(description);
 
-    if (todo.notes) {
-        const notes = document.createElement("p");
-        notes.className = "todo-notes";
-        notes.textContent = todo.notes;
-        card.appendChild(notes);
-    }
-
     const meta = document.createElement("div");
     meta.className = "todo-meta";
     const date = document.createElement("span");
