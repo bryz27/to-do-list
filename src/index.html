@@ -32,29 +32,36 @@
     <dialog id="newProjectDialog">
         <form method="dialog">
             <h2>New Project</h2>
-            <label for="title">
-                Title
-                <input type="text" name="title" placeholder="Your title name" autofocus required>
-            </label>
-            <label for="description">
-                Description
-                <input type="text" name="description" placeholder="Put your details here">
-            </label>
-            <label for="dueDate">
-                Due Date
-                <input type="date" name="dueDate" id="dueDate">
-            </label>
-            <label for="priority">
-                Priority
-                <input type="checkbox" name="priority" id="priority">
-            </label>
-            <label for="notes">
-                Notes
-                <input type="text" name="notes" id="notes">
-            </label>
-            <label for="checklist">
-                Checklist
-            </label>
+
+            <!-- Input before label lets the label float like Google's sign-in fields -->
+            <div class="field">
+                <input type="text" id="title" name="title" placeholder=" " autofocus required>
+                <label for="title">Title</label>
+            </div>
+
+            <div class="field">
+                <input type="text" id="description" name="description" placeholder=" ">
+                <label for="description">Description</label>
+            </div>
+
+            <div class="field field--always">
+                <input type="date" id="dueDate" name="dueDate">
+                <label for="dueDate">Due Date</label>
+            </div>
+
+            <div class="checkbox-field">
+                <input type="checkbox" id="priority" name="priority">
+                <label for="priority">Priority</label>
+            </div>
+
+            <div class="field">
+                <input type="text" id="notes" name="notes" placeholder=" ">
+                <label for="notes">Notes</label>
+            </div>
+
+            <h3 class="section-heading">Checklist</h3>
+            <div id="checklist" class="checklist"></div>
+
             <menu>
                 <button value="cancel">Cancel</button>
                 <button value="save">Save</button>

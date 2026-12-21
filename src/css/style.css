@@ -232,6 +232,194 @@ body {
 }
 
 /* ==========================================================================
+   Dialog — Google Material dialog
+   ========================================================================== */
+dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    margin: auto;
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-dialog);
+    color: var(--ink);
+    font: inherit;
+}
+
+dialog::backdrop {
+    background: rgba(32, 33, 36, 0.6);
+}
+
+dialog h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   Outlined text fields — Google sign-in style with floating labels
+   --------------------------------------------------------------------------
+   The input comes before the label so :placeholder-shown / :focus can move
+   the label onto the outline. Every text input uses placeholder=" ".
+   ========================================================================== */
+.field {
+    position: relative;
+    margin-top: 24px;
+}
+
+.field input {
+    width: 100%;
+    height: 56px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field input:hover {
+    border-color: #b5bcc4;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    /* Second 1px border via inset shadow — no layout shift on focus */
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.field label {
+    position: absolute;
+    left: 12px;
+    top: 18px;
+    padding: 0 4px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 16px;
+    pointer-events: none;
+    transition: top var(--transition), font-size var(--transition),
+        color var(--transition);
+}
+
+/* Filled but unfocused: small, gray label sitting on the outline */
+.field input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Focused: same raised position, but Google blue */
+.field input:focus + label,
+.field input:focus:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+    color: var(--primary);
+}
+
+/* Date inputs have no usable placeholder, so keep the label raised */
+.field--always label {
+    top: -8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.field--always input:focus + label {
+    color: var(--primary);
+}
+
+/* Checkbox row */
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.checkbox-field input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.checkbox-field label {
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Checklist group */
+.section-heading {
+    margin: 28px 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.checklist {
+    min-height: 60px;
+    padding: 12px 16px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+}
+
+.checklist:empty::before {
+    content: "No checklist items yet.";
+}
+
+/* Dialog action buttons */
+menu {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+menu button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.25px;
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 9px 24px;
+    min-height: 36px;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+menu button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+menu button[value="cancel"] {
+    background: transparent;
+    color: var(--primary);
+}
+
+menu button[value="cancel"]:hover {
+    background: var(--primary-tint);
+}
+
+menu button[value="save"] {
+    background: var(--primary);
+    color: #fff;
+}
+
+menu button[value="save"]:hover {
+    background: var(--primary-dark);
+}
+
+/* ==========================================================================
    Responsive & accessibility
    ========================================================================== */
 @media (max-width: 480px) {
@@ -241,6 +429,10 @@ body {
 
     .controls button {
         flex: 1;
+    }
+
+    dialog {
+        padding: 20px;
     }
 }
 
