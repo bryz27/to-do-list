@@ -4,6 +4,7 @@ const dialog = document.getElementById("newProjectDialog");
 const newProjectHeading = document.getElementById("newProjectHeading");
 const todoForm = dialog.querySelector("form");
 const openNewDialog = document.getElementById("btnNew");
+const deleteFromView = document.getElementById("deleteFromView");
 const contentList = document.getElementById("content-list");
 
 const viewDialog = document.getElementById("viewDialog");
@@ -52,6 +53,7 @@ function formatDate(value) {
 function createTodoCard(todo) {
     const card = document.createElement("article");
     card.className = "todo-card";
+    card.dataset.id = todo.id;
     if (todo.complete) card.classList.add("is-complete");
 
     const header = document.createElement("div");
@@ -103,7 +105,7 @@ function renderTodos() {
     });
 }
 
-/* ---------- View task details ---------- */
+/* ---------- Select & delete a to-do ---------- */
 
 function selectCard(card) {
     contentList.querySelectorAll(".todo-card").forEach((item) => {
@@ -161,6 +163,7 @@ contentList.addEventListener("click", (event) => {
     openViewDialog(Number(card.dataset.id));
 });
 
+// Checkboxes in the detail view are the only editable controls
 viewChecklist.addEventListener("change", (event) => {
     const checkbox = event.target;
     if (checkbox.type !== "checkbox" || checkbox.dataset.index === undefined) return;
@@ -186,6 +189,16 @@ viewPriority.addEventListener("change", () => {
     renderTodos();
     const card = contentList.querySelector(`[data-id="${viewingId}"]`);
     if (card) selectCard(card);
+});
+
+deleteFromView.addEventListener("click", () => {
+    if (viewingId === null) return;
+
+    const remaining = loadTodos().filter((todo) => todo.id !== viewingId);
+    saveTodos(remaining);
+    viewDialog.close();
+    renderTodos();
+    viewingId = null;
 });
 
 /* ---------- Dialog ---------- */
@@ -271,6 +284,7 @@ dialog.addEventListener("close", () => {
         const todos = loadTodos();
 
         if (idBeingEdited !== null) {
+            // Save points to the selected to-do, keeping its id and complete state
             const index = todos.findIndex((item) => item.id === idBeingEdited);
             if (index !== -1) {
                 todos[index] = { ...todos[index], ...fields };

@@ -605,6 +605,15 @@ menu button#editFromView:hover {
     background: #d9e8fb;
 }
 
+menu button#deleteFromView {
+    background: transparent;
+    color: var(--danger);
+}
+
+menu button#deleteFromView:hover {
+    background: var(--danger-tint);
+}
+
 menu button[value="close"] {
     background: transparent;
     color: var(--primary);
