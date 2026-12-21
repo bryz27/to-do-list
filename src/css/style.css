@@ -262,11 +262,11 @@ body {
    Dialog — Google Material dialog
    ========================================================================== */
 dialog {
-    width: min(480px, calc(100vw - 32px));
+    width: min(920px, calc(100vw - 48px));
     max-height: calc(100vh - 48px);
     overflow: auto;
     margin: auto;
-    padding: 24px;
+    padding: 28px 32px;
     border: 0;
     border-radius: 12px;
     background: var(--surface);
@@ -279,11 +279,33 @@ dialog::backdrop {
     background: rgba(32, 33, 36, 0.6);
 }
 
+/* Two-column landscape layout so every field fits without a tall scroll */
+dialog form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+}
+
+dialog h2,
+.section-heading,
+.checklist,
+menu {
+    grid-column: 1 / -1;
+}
+
 dialog h2 {
     margin: 0;
     font-size: 20px;
     font-weight: 500;
     color: var(--ink);
+}
+
+.checkbox-field {
+    align-self: center;
+}
+
+.field--wide {
+    grid-column: 1 / -1;
 }
 
 /* ==========================================================================
@@ -521,6 +543,12 @@ menu button[value="save"]:hover {
 /* ==========================================================================
    Responsive & accessibility
    ========================================================================== */
+@media (max-width: 720px) {
+    dialog form {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 480px) {
     .app {
         padding: 20px;
