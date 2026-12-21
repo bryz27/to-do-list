@@ -123,18 +123,6 @@ body {
     box-shadow: var(--shadow);
 }
 
-/* Outlined secondary button */
-#btnMark {
-    background: var(--surface);
-    color: var(--primary);
-    border-color: var(--line);
-}
-
-#btnMark:hover {
-    background: var(--primary-tint);
-    border-color: var(--primary);
-}
-
 /* ==========================================================================
    To-do list
    ========================================================================== */
