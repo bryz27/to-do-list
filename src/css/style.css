@@ -1,23 +1,30 @@
 /* ==========================================================================
-   Design tokens
+   Google-inspired design tokens
    ========================================================================== */
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --success: #10b981;
-    --danger: #ef4444;
+    --primary: #1a73e8;
+    --primary-dark: #1765cc;
+    --primary-tint: #f1f6fd;
 
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
+    --success: #188038;
+    --success-tint: #e6f4ea;
+    --danger: #d93025;
+    --danger-tint: #fce8e6;
+
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #dadce0;
+    --line-soft: #e8eaed;
     --surface: #ffffff;
-    --surface-subtle: #f8fafc;
+    --surface-subtle: #f8f9fa;
 
-    --radius: 16px;
-    --radius-sm: 10px;
-    --shadow: 0 20px 45px rgba(15, 23, 42, 0.10);
-    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-    --transition: 160ms ease;
+    --radius: 8px;
+    --radius-sm: 4px;
+    --shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+    --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.3);
+    --shadow-dialog: 0 12px 28px 0 rgba(60, 64, 67, 0.25),
+        0 2px 6px 2px rgba(60, 64, 67, 0.15);
+    --transition: 150ms ease;
 }
 
 /* ==========================================================================
@@ -36,51 +43,41 @@ body {
     align-items: flex-start;
     justify-content: center;
     padding: clamp(24px, 6vh, 64px) 20px;
-    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 55%, #ecfeff 100%);
+    background: var(--surface-subtle);
     color: var(--ink);
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
-   App shell
+   App card & header
    ========================================================================== */
 .app {
     width: 100%;
     max-width: 680px;
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: clamp(24px, 4vw, 40px);
 }
 
 .page-header {
-    margin-bottom: 28px;
-    text-align: center;
+    margin-bottom: 24px;
 }
 
 .title {
     margin: 0;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--ink);
 }
 
-.title::after {
-    content: "";
-    display: block;
-    width: 48px;
-    height: 4px;
-    margin: 12px auto 0;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--primary), #06b6d4);
-}
-
 /* ==========================================================================
-   Controls (buttons are injected here by index.js)
+   Controls — Google text/elevated buttons
    ========================================================================== */
 .controls-section {
     margin-bottom: 24px;
@@ -93,31 +90,28 @@ body {
     gap: 12px;
 }
 
-/* Shared button base */
 .controls button {
     font: inherit;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.25px;
     cursor: pointer;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    padding: 10px 20px;
+    padding: 9px 24px;
+    min-height: 36px;
     transition: background-color var(--transition),
         color var(--transition),
         border-color var(--transition),
-        box-shadow var(--transition),
-        transform var(--transition);
-}
-
-.controls button:active {
-    transform: translateY(1px);
+        box-shadow var(--transition);
 }
 
 .controls button:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, 0.35);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
-/* Primary action — "New" */
+/* Filled primary button */
 #btnNew {
     background: var(--primary);
     color: #fff;
@@ -126,10 +120,10 @@ body {
 
 #btnNew:hover {
     background: var(--primary-dark);
-    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    box-shadow: var(--shadow);
 }
 
-/* Secondary action — "Mark" */
+/* Outlined secondary button */
 #btnMark {
     background: var(--surface);
     color: var(--primary);
@@ -137,12 +131,12 @@ body {
 }
 
 #btnMark:hover {
-    background: var(--surface-subtle);
+    background: var(--primary-tint);
     border-color: var(--primary);
 }
 
 /* ==========================================================================
-   To-do list container
+   To-do list
    ========================================================================== */
 .list-section {
     margin-top: 8px;
@@ -150,13 +144,12 @@ body {
 
 .content-list {
     min-height: 160px;
-    padding: 8px;
-    border: 1px solid var(--line);
+    padding: 8px 0;
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius-sm);
-    background: var(--surface-subtle);
+    background: var(--surface);
 }
 
-/* Friendly empty state — shows only while #content-list has no children */
 .content-list:empty::before {
     content: "Nothing here yet — press “New” to add your first task.";
     display: flex;
@@ -165,55 +158,45 @@ body {
     min-height: 144px;
     padding: 16px;
     color: var(--muted);
-    font-size: 0.95rem;
     text-align: center;
 }
 
-/* ==========================================================================
-   To-do item hooks
-   --------------------------------------------------------------------------
-   These class names are a suggested convention. Match them to whatever your
-   JavaScript generates when it creates list items in #content-list.
-   ========================================================================== */
 .content-list > * {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 14px 16px;
-    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line-soft);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
 }
 
-.content-list > * + * {
-    margin-top: 10px;
+.content-list > *:last-child {
+    border-bottom: 0;
 }
 
 .todo-title {
     flex: 1;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
 }
 
 .todo-date {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 13px;
     white-space: nowrap;
 }
 
 .todo-description {
     flex-basis: 100%;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 13px;
 }
 
-/* Completion state */
 .is-complete .todo-title {
     color: var(--muted);
     text-decoration: line-through;
 }
 
-/* Small icon-style action buttons inside a task row */
 .todo-actions {
     display: flex;
     align-items: center;
@@ -222,35 +205,34 @@ body {
 
 .todo-actions button {
     font: inherit;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface-subtle);
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
     color: var(--muted);
-    padding: 6px 12px;
-    font-size: 0.85rem;
-    transition: background-color var(--transition),
-        color var(--transition),
-        border-color var(--transition);
+    padding: 8px 14px;
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .todo-actions button:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: #f1f3f4;
+    color: var(--ink);
 }
 
 .btn-complete:hover {
-    border-color: var(--success);
+    background: var(--success-tint);
     color: var(--success);
 }
 
 .btn-delete:hover {
-    border-color: var(--danger);
+    background: var(--danger-tint);
     color: var(--danger);
 }
 
 /* ==========================================================================
-   Accessibility & responsive tweaks
+   Responsive & accessibility
    ========================================================================== */
 @media (max-width: 480px) {
     .app {
@@ -259,7 +241,6 @@ body {
 
     .controls button {
         flex: 1;
-        text-align: center;
     }
 }
 
