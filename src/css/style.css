@@ -118,25 +118,25 @@ body {
 }
 
 /* Primary action — "New" */
-.btnNew {
+#btnNew {
     background: var(--primary);
     color: #fff;
     box-shadow: var(--shadow-sm);
 }
 
-.btnNew:hover {
+#btnNew:hover {
     background: var(--primary-dark);
     box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
 }
 
 /* Secondary action — "Mark" */
-.btnMark {
+#btnMark {
     background: var(--surface);
     color: var(--primary);
     border-color: var(--line);
 }
 
-.btnMark:hover {
+#btnMark:hover {
     background: var(--surface-subtle);
     border-color: var(--primary);
 }
