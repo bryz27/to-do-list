@@ -60,7 +60,14 @@
             </div>
 
             <h3 class="section-heading">Checklist</h3>
-            <div id="checklist" class="checklist"></div>
+            <div id="checklist" class="checklist">
+                <div class="checklist-entry">
+                    <input type="text" id="checklistItem" placeholder="Add a checklist item"
+                        aria-label="New checklist item">
+                    <button type="button" id="addChecklistItem" class="checklist-add">Add</button>
+                </div>
+                <ul id="checklistItems" class="checklist-items"></ul>
+            </div>
 
             <menu>
                 <button value="cancel">Cancel</button>
