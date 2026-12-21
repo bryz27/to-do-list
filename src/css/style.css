@@ -168,6 +168,18 @@ body {
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.todo-card:hover {
+    border-color: #b5bcc4;
+    box-shadow: var(--shadow);
+}
+
+.todo-card.is-selected {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary), var(--shadow-sm);
 }
 
 .todo-card + .todo-card {
@@ -280,6 +292,75 @@ dialog h2 {
 
 .field--wide {
     grid-column: 1 / -1;
+}
+
+/* Read-only task detail dialog */
+#viewDialog {
+    width: min(560px, calc(100vw - 32px));
+}
+
+#viewDialog form {
+    display: block;
+}
+
+.detail-list {
+    margin-top: 20px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.detail-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--ink);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.view-checklist {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.view-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.view-checklist input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.view-checklist label {
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.view-checklist .is-done {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.view-empty {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 /* ==========================================================================
@@ -512,6 +593,25 @@ menu button[value="save"] {
 
 menu button[value="save"]:hover {
     background: var(--primary-dark);
+}
+
+/* View dialog actions */
+menu button#editFromView {
+    background: var(--primary-tint);
+    color: var(--primary);
+}
+
+menu button#editFromView:hover {
+    background: #d9e8fb;
+}
+
+menu button[value="close"] {
+    background: transparent;
+    color: var(--primary);
+}
+
+menu button[value="close"]:hover {
+    background: var(--primary-tint);
 }
 
 /* ==========================================================================

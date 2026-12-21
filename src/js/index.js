@@ -1,14 +1,26 @@
 const STORAGE_KEY = "todos";
 
 const dialog = document.getElementById("newProjectDialog");
+const newProjectHeading = document.getElementById("newProjectHeading");
 const todoForm = dialog.querySelector("form");
 const openNewDialog = document.getElementById("btnNew");
 const contentList = document.getElementById("content-list");
+
+const viewDialog = document.getElementById("viewDialog");
+const viewTitleText = document.getElementById("viewTitleText");
+const viewDescriptionText = document.getElementById("viewDescriptionText");
+const viewDueDateText = document.getElementById("viewDueDateText");
+const viewNotesText = document.getElementById("viewNotesText");
+const viewPriority = document.getElementById("viewPriority");
+const viewChecklist = document.getElementById("viewChecklist");
+const editFromView = document.getElementById("editFromView");
 
 const checklistInput = document.getElementById("checklistItem");
 const addChecklistItem = document.getElementById("addChecklistItem");
 const checklistItems = document.getElementById("checklistItems");
 let checklistItemCount = 0;
+let viewingId = null;
+let editingId = null;
 
 /* ---------- localStorage (JSON) ---------- */
 
@@ -91,6 +103,91 @@ function renderTodos() {
     });
 }
 
+/* ---------- View task details ---------- */
+
+function selectCard(card) {
+    contentList.querySelectorAll(".todo-card").forEach((item) => {
+        item.classList.toggle("is-selected", item === card);
+    });
+}
+
+function openViewDialog(id) {
+    const todo = loadTodos().find((item) => item.id === id);
+    if (!todo) return;
+
+    viewingId = id;
+    viewTitleText.textContent = todo.title;
+    viewDescriptionText.textContent = todo.description || "—";
+    viewDueDateText.textContent = todo.dueDate
+        ? formatDate(todo.dueDate)
+        : "No due date";
+    viewNotesText.textContent = todo.notes || "—";
+    viewPriority.checked = todo.priority;
+
+    viewChecklist.replaceChildren();
+    if (!todo.checklist.length) {
+        const empty = document.createElement("li");
+        empty.className = "view-empty";
+        empty.textContent = "No checklist items.";
+        viewChecklist.appendChild(empty);
+    } else {
+        todo.checklist.forEach((entry, index) => {
+            const row = document.createElement("li");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = entry.done;
+            checkbox.id = `view-check-${index}`;
+            checkbox.dataset.index = index;
+
+            const label = document.createElement("label");
+            label.htmlFor = checkbox.id;
+            label.textContent = entry.text;
+            if (entry.done) label.classList.add("is-done");
+
+            row.append(checkbox, label);
+            viewChecklist.appendChild(row);
+        });
+    }
+
+    viewDialog.showModal();
+}
+
+contentList.addEventListener("click", (event) => {
+    const card = event.target.closest(".todo-card");
+    if (!card) return;
+
+    selectCard(card);
+    openViewDialog(Number(card.dataset.id));
+});
+
+viewChecklist.addEventListener("change", (event) => {
+    const checkbox = event.target;
+    if (checkbox.type !== "checkbox" || checkbox.dataset.index === undefined) return;
+
+    const todos = loadTodos();
+    const todo = todos.find((item) => item.id === viewingId);
+    if (!todo) return;
+
+    const index = Number(checkbox.dataset.index);
+    todo.checklist[index].done = checkbox.checked;
+    saveTodos(todos);
+    checkbox.nextElementSibling.classList.toggle("is-done", checkbox.checked);
+});
+
+viewPriority.addEventListener("change", () => {
+    const todos = loadTodos();
+    const todo = todos.find((item) => item.id === viewingId);
+    if (!todo) return;
+
+    todo.priority = viewPriority.checked;
+    saveTodos(todos);
+
+    renderTodos();
+    const card = contentList.querySelector(`[data-id="${viewingId}"]`);
+    if (card) selectCard(card);
+});
+
 /* ---------- Dialog ---------- */
 
 function resetDialog() {
@@ -100,35 +197,95 @@ function resetDialog() {
     checklistItemCount = 0;
 }
 
+function populateChecklist(entries) {
+    checklistItems.replaceChildren();
+    checklistItemCount = 0;
+
+    entries.forEach((entry) => {
+        const row = document.createElement("li");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `checklist-item-${++checklistItemCount}`;
+        checkbox.checked = entry.done;
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = entry.text;
+
+        row.append(checkbox, label);
+        checklistItems.appendChild(row);
+    });
+}
+
+function openEditDialog(id) {
+    const todo = loadTodos().find((item) => item.id === id);
+    if (!todo) return;
+
+    editingId = id;
+    newProjectHeading.textContent = "Edit Project";
+
+    todoForm.elements.title.value = todo.title;
+    todoForm.elements.description.value = todo.description;
+    todoForm.elements.dueDate.value = todo.dueDate;
+    todoForm.elements.priority.checked = todo.priority;
+    todoForm.elements.notes.value = todo.notes;
+    populateChecklist(todo.checklist || []);
+    checklistInput.value = "";
+
+    dialog.returnValue = "";
+    dialog.showModal();
+}
+
 openNewDialog.addEventListener("click", () => {
+    editingId = null;
+    newProjectHeading.textContent = "New Project";
+    resetDialog();
     dialog.returnValue = "";
     dialog.showModal();
 });
 
+editFromView.addEventListener("click", () => {
+    const id = viewingId;
+    viewDialog.close();
+    openEditDialog(id);
+});
+
 dialog.addEventListener("close", () => {
-    if (dialog.returnValue !== "save") return;
+    const idBeingEdited = editingId;
 
-    const data = new FormData(todoForm);
-    const todo = {
-        id: Date.now(),
-        title: (data.get("title") || "").trim() || "Untitled task",
-        description: (data.get("description") || "").trim(),
-        dueDate: data.get("dueDate") || "",
-        priority: data.get("priority") === "on",
-        notes: (data.get("notes") || "").trim(),
-        checklist: [...checklistItems.querySelectorAll("li")].map((row) => ({
-            text: row.querySelector("label").textContent,
-            done: row.querySelector("input").checked,
-        })),
-        complete: false,
-    };
+    if (dialog.returnValue === "save") {
+        const data = new FormData(todoForm);
+        const fields = {
+            title: (data.get("title") || "").trim() || "Untitled task",
+            description: (data.get("description") || "").trim(),
+            dueDate: data.get("dueDate") || "",
+            priority: data.get("priority") === "on",
+            notes: (data.get("notes") || "").trim(),
+            checklist: [...checklistItems.querySelectorAll("li")].map((row) => ({
+                text: row.querySelector("label").textContent,
+                done: row.querySelector("input").checked,
+            })),
+        };
 
-    const todos = loadTodos();
-    todos.push(todo);
-    saveTodos(todos);
+        const todos = loadTodos();
 
-    renderTodos();
-    resetDialog();
+        if (idBeingEdited !== null) {
+            const index = todos.findIndex((item) => item.id === idBeingEdited);
+            if (index !== -1) {
+                todos[index] = { ...todos[index], ...fields };
+            }
+        } else {
+            todos.push({ id: Date.now(), ...fields, complete: false });
+        }
+
+        saveTodos(todos);
+        renderTodos();
+        resetDialog();
+    }
+
+    editingId = null;
+    newProjectHeading.textContent = "New Project";
 });
 
 /* ---------- Checklist inside the dialog ---------- */

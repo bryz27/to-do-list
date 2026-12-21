@@ -31,7 +31,7 @@
 
     <dialog id="newProjectDialog">
         <form method="dialog">
-            <h2>New Project</h2>
+            <h2 id="newProjectHeading">New Project</h2>
 
             <!-- Input before label lets the label float like Google's sign-in fields -->
             <div class="field">
@@ -72,6 +72,44 @@
             <menu>
                 <button value="cancel">Cancel</button>
                 <button value="save">Save</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <dialog id="viewDialog">
+        <form method="dialog">
+            <h2>Task Details</h2>
+
+            <div class="detail-list">
+                <div class="detail-row">
+                    <span class="detail-label">Title</span>
+                    <span class="detail-value" id="viewTitleText"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Description</span>
+                    <span class="detail-value" id="viewDescriptionText"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Due Date</span>
+                    <span class="detail-value" id="viewDueDateText"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Notes</span>
+                    <span class="detail-value" id="viewNotesText"></span>
+                </div>
+            </div>
+
+            <div class="checkbox-field">
+                <input type="checkbox" id="viewPriority">
+                <label for="viewPriority">Priority</label>
+            </div>
+
+            <h3 class="section-heading">Checklist</h3>
+            <ul id="viewChecklist" class="view-checklist"></ul>
+
+            <menu>
+                <button type="button" id="editFromView">Edit</button>
+                <button value="close">Close</button>
             </menu>
         </form>
     </dialog>
