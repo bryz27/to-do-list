@@ -56,7 +56,7 @@ body {
    ========================================================================== */
 .app {
     width: 100%;
-    max-width: 680px;
+    max-width: 880px;
     background: var(--surface);
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
@@ -143,8 +143,8 @@ body {
 }
 
 .content-list {
-    min-height: 160px;
-    padding: 12px;
+    min-height: 140px;
+    padding: 10px;
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--surface-subtle);
@@ -161,9 +161,9 @@ body {
     text-align: center;
 }
 
-/* Each saved to-do is a medium rectangular card */
+/* Each saved to-do is a compact rectangular card */
 .todo-card {
-    padding: 16px;
+    padding: 12px 14px;
     border: 1px solid var(--line-soft);
     border-radius: var(--radius);
     background: var(--surface);
@@ -171,7 +171,7 @@ body {
 }
 
 .todo-card + .todo-card {
-    margin-top: 12px;
+    margin-top: 8px;
 }
 
 .todo-card-header {
@@ -184,7 +184,7 @@ body {
 .todo-title {
     flex: 1;
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
     color: var(--ink);
 }
@@ -202,13 +202,13 @@ body {
 }
 
 .todo-description {
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     color: var(--muted);
     font-size: 13px;
 }
 
 .todo-notes {
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     color: var(--muted);
     font-size: 13px;
 }
@@ -217,40 +217,14 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid var(--line-soft);
 }
 
 .todo-date {
     color: var(--muted);
     font-size: 13px;
-}
-
-.todo-checklist {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-}
-
-.todo-checklist li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 3px 0;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.todo-checklist input {
-    width: 14px;
-    height: 14px;
-    margin: 0;
-    accent-color: var(--primary);
-}
-
-.todo-checklist .is-done {
-    text-decoration: line-through;
 }
 
 .is-complete .todo-title {

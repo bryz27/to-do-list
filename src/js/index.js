@@ -81,27 +81,6 @@ function createTodoCard(todo) {
     meta.appendChild(date);
     card.appendChild(meta);
 
-    if (todo.checklist.length) {
-        const list = document.createElement("ul");
-        list.className = "todo-checklist";
-        todo.checklist.forEach((entry) => {
-            const row = document.createElement("li");
-
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.checked = entry.done;
-            checkbox.disabled = true;
-
-            const label = document.createElement("span");
-            label.textContent = entry.text;
-            if (entry.done) label.classList.add("is-done");
-
-            row.append(checkbox, label);
-            list.appendChild(row);
-        });
-        card.appendChild(list);
-    }
-
     return card;
 }
 
