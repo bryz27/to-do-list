@@ -19,6 +19,9 @@
   },
   "homepage": "https://github.com/bryz27/to-do-list#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.3.0"
